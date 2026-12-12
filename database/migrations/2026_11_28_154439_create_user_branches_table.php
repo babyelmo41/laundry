@@ -11,9 +11,19 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('user_branches', function (Blueprint $table) {
-            $table->id();
+        Schema::create('user_branch', function (Blueprint $table) {
+            $table->foreignId('user_id')
+                ->constrained('users')
+                ->cascadeOnDelete();
+
+            $table->foreignId('branch_id')
+                ->constrained('branches')
+                ->cascadeOnDelete();
+
+            $table->boolean('is_default')->default(false);
             $table->timestamps();
+
+            $table->primary(['user_id', 'branch_id']);
         });
     }
 
@@ -22,6 +32,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('user_branches');
+        Schema::dropIfExists('user_branch');
     }
 };
