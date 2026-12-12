@@ -8,7 +8,7 @@
 - Model `Branch`, `Role`, `User`, dan relasi user-cabang
 - Seeder `RoleSeeder`, `BranchSeeder`, dan `UserSeeder`
 - Role: `owner`, `admin_cabang`, `kasir`, `operator`
-- Dua cabang demo: BJM dan BDJ
+- Dua cabang demo: BJM dan SMD
 - Akun demo dan relasi akun-cabang
 - Middleware `SetActiveBranch`
 - Service `BranchContext`
@@ -26,10 +26,10 @@
 
 | Email | Password | Role | Cabang |
 |---|---|---|---|
-| `owner@laundry.test` | `password` | owner | BJM, BDJ |
+| `owner@laundry.test` | `password` | owner | BJM, SMD |
 | `admin.bjm@laundry.test` | `password` | admin_cabang | BJM |
 | `kasir.bjm@laundry.test` | `password` | kasir | BJM |
-| `kasir.bdj@laundry.test` | `password` | kasir | BDJ |
+| `kasir.smd@laundry.test` | `password` | kasir | SMD |
 | `operator.bjm@laundry.test` | `password` | operator | BJM |
 
 ## Catatan

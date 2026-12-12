@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\BranchController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,6 +18,10 @@ Route::middleware(['auth', 'branch.active'])->group(function () {
 
     Route::post('/branch/switch', [BranchController::class, 'switch'])
         ->name('branch.switch');
+
+    Route::get('/branches/{branch}/orders', [OrderController::class, 'index'])
+        ->middleware('branch.access:branch')
+        ->name('orders.index');
 });
 
 Route::middleware('auth')->group(function () {

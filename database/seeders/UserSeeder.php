@@ -22,7 +22,7 @@ class UserSeeder extends Seeder
         $operator = Role::where('name', 'operator')->firstOrFail();
 
         $bjm = Branch::where('code', 'BJM')->firstOrFail();
-        $bdj = Branch::where('code', 'BDJ')->firstOrFail();
+        $smd = Branch::where('code', 'SMD')->firstOrFail();
 
         $users = [
             [
@@ -31,7 +31,7 @@ class UserSeeder extends Seeder
                 'role_id' => $owner->id,
                 'branches' => [
                     [$bjm->id, true],
-                    [$bdj->id, false],
+                    [$smd->id, false],
                 ],
             ],
             [
@@ -47,10 +47,10 @@ class UserSeeder extends Seeder
                 'branches' => [[$bjm->id, true]],
             ],
             [
-                'name' => 'Kasir Banjarbaru',
-                'email' => 'kasir.bdj@laundry.test',
+                'name' => 'Kasir Samarinda',
+                'email' => 'kasir.smd@laundry.test',
                 'role_id' => $kasir->id,
-                'branches' => [[$bdj->id, true]],
+                'branches' => [[$smd->id, true]],
             ],
             [
                 'name' => 'Operator Banjarmasin',

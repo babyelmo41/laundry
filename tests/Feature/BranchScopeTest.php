@@ -16,10 +16,10 @@ class BranchScopeTest extends TestCase
         $this->seed();
 
         $kasirBjm = User::where('email', 'kasir.bjm@laundry.test')->firstOrFail();
-        $bdj = Branch::where('code', 'BDJ')->firstOrFail();
+        $smd = Branch::where('code', 'SMD')->firstOrFail();
 
         $response = $this->actingAs($kasirBjm)
-            ->post('/branch/switch', ['branch_id' => $bdj->id]);
+            ->post('/branch/switch', ['branch_id' => $smd->id]);
 
         $response->assertForbidden();
     }
@@ -29,13 +29,39 @@ class BranchScopeTest extends TestCase
         $this->seed();
 
         $owner = User::where('email', 'owner@laundry.test')->firstOrFail();
-        $bdj = Branch::where('code', 'BDJ')->firstOrFail();
+        $smd = Branch::where('code', 'SMD')->firstOrFail();
 
         $response = $this->actingAs($owner)
-            ->post('/branch/switch', ['branch_id' => $bdj->id]);
+            ->post('/branch/switch', ['branch_id' => $smd->id]);
 
         $response->assertRedirect();
-        $this->assertSame($bdj->id, session('active_branch_id'));
+        $this->assertSame($smd->id, session('active_branch_id'));
+    }
+
+    public function test_kasir_cannot_open_other_branch_order_url(): void
+    {
+        $this->seed();
+
+        $kasirBjm = User::where('email', 'kasir.bjm@laundry.test')->firstOrFail();
+        $smd = Branch::where('code', 'SMD')->firstOrFail();
+
+        $response = $this->actingAs($kasirBjm)
+            ->get('/branches/'.$smd->id.'/orders');
+
+        $response->assertForbidden();
+    }
+
+    public function test_kasir_can_open_assigned_branch_order_url(): void
+    {
+        $this->seed();
+
+        $kasirBjm = User::where('email', 'kasir.bjm@laundry.test')->firstOrFail();
+        $bjm = Branch::where('code', 'BJM')->firstOrFail();
+
+        $response = $this->actingAs($kasirBjm)
+            ->get('/branches/'.$bjm->id.'/orders');
+
+        $response->assertOk();
     }
 
     public function test_inactive_user_cannot_login(): void

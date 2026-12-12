@@ -21,10 +21,10 @@ class BranchSeeder extends Seeder
                 'address' => 'Jl. Contoh No. 1, Banjarmasin',
             ],
             [
-                'code' => 'BDJ',
-                'name' => 'Cabang Banjarbaru',
-                'phone' => '0511-222222',
-                'address' => 'Jl. Contoh No. 2, Banjarbaru',
+                'code' => 'SMD',
+                'name' => 'Cabang Samarinda',
+                'phone' => '0541-222222',
+                'address' => 'Jl. Contoh No. 2, Samarinda',
             ],
         ];
 
