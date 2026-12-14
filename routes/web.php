@@ -1,27 +1,34 @@
 <?php
 
 use App\Http\Controllers\BranchController;
+use App\Http\Controllers\BranchPriceController;
+use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ServiceCategoryController;
+use App\Http\Controllers\ServiceController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return auth()->check()
-        ? redirect()->route('dashboard')
-        : redirect()->route('login');
+    return auth()->check() ? redirect()->route('dashboard') : redirect()->route('login');
 });
 
 Route::middleware(['auth', 'branch.active'])->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'index'])
-        ->name('dashboard');
-
-    Route::post('/branch/switch', [BranchController::class, 'switch'])
-        ->name('branch.switch');
-
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::post('/branch/switch', [BranchController::class, 'switch'])->name('branch.switch');
     Route::get('/branches/{branch}/orders', [OrderController::class, 'index'])
-        ->middleware('branch.access:branch')
-        ->name('orders.index');
+        ->middleware('branch.access:branch')->name('orders.index');
+
+    Route::middleware('master.data')->group(function () {
+        Route::resource('service-categories', ServiceCategoryController::class)->except(['show']);
+        Route::resource('services', ServiceController::class)->except(['show']);
+        Route::resource('branch-prices', BranchPriceController::class)->except(['show']);
+        Route::resource('payment-methods', PaymentMethodController::class)->except(['show']);
+    });
+
+    Route::resource('customers', CustomerController::class)->except(['show']);
 });
 
 Route::middleware('auth')->group(function () {

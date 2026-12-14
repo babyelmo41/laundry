@@ -1,0 +1,1 @@
+<x-app-layout><x-slot name="header"><h2 class="font-semibold text-xl">Pelanggan Baru</h2></x-slot><div class="mx-auto max-w-2xl rounded bg-white p-6 shadow"><form method="POST" action="{{ route('customers.store') }}">@include('customers._form')<button class="mt-4 rounded bg-blue-600 px-4 py-2 text-white">Simpan</button></form></div></x-app-layout>
