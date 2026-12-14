@@ -18,8 +18,11 @@ Route::get('/', function () {
 Route::middleware(['auth', 'branch.active'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::post('/branch/switch', [BranchController::class, 'switch'])->name('branch.switch');
-    Route::get('/branches/{branch}/orders', [OrderController::class, 'index'])
-        ->middleware('branch.access:branch')->name('orders.index');
+    Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+    Route::get('/orders/create', [OrderController::class, 'create'])->name('orders.create');
+    Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
+    Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
+    Route::get('/orders/{order}/print', [OrderController::class, 'print'])->name('orders.print');
 
     Route::middleware('master.data')->group(function () {
         Route::resource('service-categories', ServiceCategoryController::class)->except(['show']);

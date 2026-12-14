@@ -42,13 +42,21 @@ class BranchScopeTest extends TestCase
     {
         $this->seed();
 
+        // Kasir BJM dipaksa sesi cabang SMD tidak diizinkan; middleware
+        // SetActiveBranch mengembalikannya ke cabang miliknya sendiri.
         $kasirBjm = User::where('email', 'kasir.bjm@laundry.test')->firstOrFail();
         $smd = Branch::where('code', 'SMD')->firstOrFail();
 
-        $response = $this->actingAs($kasirBjm)
-            ->get('/branches/'.$smd->id.'/orders');
+        $response = $this->actingAs($kasirBjm);
+        session(['active_branch_id' => $smd->id]);
 
-        $response->assertForbidden();
+        $response = $this->get('/orders');
+
+        $response->assertOk();
+        $this->assertSame(
+            $kasirBjm->branches()->wherePivot('is_default', true)->first()->id,
+            session('active_branch_id')
+        );
     }
 
     public function test_kasir_can_open_assigned_branch_order_url(): void
@@ -56,10 +64,9 @@ class BranchScopeTest extends TestCase
         $this->seed();
 
         $kasirBjm = User::where('email', 'kasir.bjm@laundry.test')->firstOrFail();
-        $bjm = Branch::where('code', 'BJM')->firstOrFail();
 
         $response = $this->actingAs($kasirBjm)
-            ->get('/branches/'.$bjm->id.'/orders');
+            ->get('/orders');
 
         $response->assertOk();
     }
