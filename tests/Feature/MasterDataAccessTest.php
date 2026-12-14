@@ -25,6 +25,16 @@ class MasterDataAccessTest extends TestCase
             ->assertForbidden();
     }
 
+    public function test_operator_cannot_open_customers(): void
+    {
+        $this->seed();
+        $operator = User::where('email', 'operator.bjm@laundry.test')->firstOrFail();
+
+        $this->actingAs($operator)
+            ->get(route('customers.index'))
+            ->assertForbidden();
+    }
+
     public function test_kasir_can_create_customer(): void
     {
         $this->seed();
