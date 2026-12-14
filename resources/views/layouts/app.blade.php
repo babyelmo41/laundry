@@ -16,8 +16,12 @@
             </div>
             <nav class="flex-1 p-3 space-y-1 text-sm">
                 <a href="{{ route('dashboard') }}" class="block rounded px-3 py-2 {{ request()->routeIs('dashboard') ? 'bg-slate-700 text-white' : 'text-slate-300 hover:bg-slate-700' }}">Dashboard</a>
-                <div class="pt-4 pb-1 px-3 text-xs uppercase tracking-wide text-slate-400">Modul</div>
-                @foreach (['Kasir / Order', 'Produksi', 'Pelanggan', 'Master Data', 'Pembayaran', 'Laporan', 'Pengaturan'] as $menu)
+                <div class="pt-4 pb-1 px-3 text-xs uppercase tracking-wide text-slate-400">Master Data</div>
+                @foreach ([['Kategori Layanan', 'service-categories.index', 'service-categories.*'], ['Layanan', 'services.index', 'services.*'], ['Harga Cabang', 'branch-prices.index', 'branch-prices.*'], ['Metode Pembayaran', 'payment-methods.index', 'payment-methods.*'], ['Pelanggan', 'customers.index', 'customers.*']] as [$label, $route, $pattern])
+                    <a href="{{ route($route) }}" class="block rounded px-3 py-2 {{ request()->routeIs($pattern) ? 'bg-slate-700 text-white' : 'text-slate-300 hover:bg-slate-700' }}">{{ $label }}</a>
+                @endforeach
+                <div class="pt-4 pb-1 px-3 text-xs uppercase tracking-wide text-slate-400">Modul Berikutnya</div>
+                @foreach (['Kasir / Order', 'Produksi', 'Pembayaran', 'Laporan', 'Pengaturan'] as $menu)
                     <span class="block rounded px-3 py-2 text-slate-400">{{ $menu }}</span>
                 @endforeach
             </nav>

@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'branch.active' => \App\Http\Middleware\SetActiveBranch::class,
             'branch.access' => \App\Http\Middleware\EnsureBranchAccess::class,
+            'master.data' => \App\Http\Middleware\EnsureMasterDataAccess::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
