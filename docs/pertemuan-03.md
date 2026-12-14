@@ -33,7 +33,7 @@
 | 7 | Qty 1 (min 2) → 422 pesan minimum | OK |
 | 8 | Qty 2.25 (step 0.1) → 422 pesan kelipatan | OK |
 | 9 | Cetak 58mm tampil rapi, tombol cetak muncul | OK |
-| 10 | Kasir SMD akses order BJM → 403 | Terverifikasi via feature test `test_cannot_view_order_from_other_branch` (browser login kasir SMD terblokir: entri vault memakai email `kasir.bdj@` yang tidak ada di database — seeder punya `kasir.smd@laundry.test`) |
+| 10 | Kasir SMD akses order BJM → 403 | OK — login browser sebagai kasir SMD (Cabang Samarinda), `/orders/1` dan `/orders/1/print` keduanya 403 "Anda tidak memiliki akses ke order ini." |
 | 11 | `customer_id` invalid → redirect balik dengan error validasi | OK |
 | 12 | Dua order beruntun → `000001` → `000002` | OK |
 
