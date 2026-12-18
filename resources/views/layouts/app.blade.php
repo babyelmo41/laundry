@@ -19,6 +19,8 @@
                 <div class="pt-4 pb-1 px-3 text-xs uppercase tracking-wide text-slate-400">Kasir</div>
                 <a href="{{ route('orders.index') }}" class="block rounded px-3 py-2 {{ request()->routeIs('orders.index') ? 'bg-slate-700 text-white' : 'text-slate-300 hover:bg-slate-700' }}">Daftar Order</a>
                 <a href="{{ route('orders.create') }}" class="block rounded px-3 py-2 {{ request()->routeIs('orders.create') ? 'bg-slate-700 text-white' : 'text-slate-300 hover:bg-slate-700' }}">Buat Order Baru</a>
+                <div class="pt-4 pb-1 px-3 text-xs uppercase tracking-wide text-slate-400">Produksi</div>
+                <a href="{{ route('production.index') }}" class="block rounded px-3 py-2 {{ request()->routeIs('production.*') ? 'bg-slate-700 text-white' : 'text-slate-300 hover:bg-slate-700' }}">Papan Produksi</a>
                 @php($role = auth()->user()->role?->name)
                 @if (in_array($role, ['owner', 'admin_cabang', 'kasir'], true))
                     <div class="pt-4 pb-1 px-3 text-xs uppercase tracking-wide text-slate-400">Master Data</div>
@@ -30,7 +32,7 @@
                     <a href="{{ route('customers.index') }}" class="block rounded px-3 py-2 {{ request()->routeIs('customers.*') ? 'bg-slate-700 text-white' : 'text-slate-300 hover:bg-slate-700' }}">Pelanggan</a>
                 @endif
                 <div class="pt-4 pb-1 px-3 text-xs uppercase tracking-wide text-slate-400">Modul Berikutnya</div>
-                @foreach (['Produksi', 'Pembayaran', 'Laporan', 'Pengaturan'] as $menu)
+                @foreach (['Pembayaran', 'Laporan', 'Pengaturan'] as $menu)
                     <span class="block rounded px-3 py-2 text-slate-400">{{ $menu }}</span>
                 @endforeach
             </nav>
