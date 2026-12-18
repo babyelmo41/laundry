@@ -215,7 +215,7 @@ class OrderController extends Controller
     {
         $this->guardOrderAccess($order);
 
-        $order->load(['customer', 'items', 'createdBy', 'branch']);
+        $order->load(['customer', 'items.service.category', 'createdBy', 'branch']);
 
         return view('orders.show', compact('order'));
     }
