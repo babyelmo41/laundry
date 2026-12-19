@@ -12,6 +12,7 @@ use App\Http\Controllers\ProductionController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ServiceCategoryController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -37,6 +38,14 @@ Route::middleware(['auth', 'branch.active'])->group(function () {
     Route::get('/cash-sessions/{session}/close', [CashSessionController::class, 'closeForm'])->name('cash-sessions.close-form');
     Route::post('/cash-sessions/{session}/close', [CashSessionController::class, 'close'])->name('cash-sessions.close');
 
+    // Laporan
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+    Route::get('/reports/sales', [ReportController::class, 'sales'])->name('reports.sales');
+    Route::get('/reports/by-service', [ReportController::class, 'byService'])->name('reports.by-service');
+    Route::get('/reports/by-payment-method', [ReportController::class, 'byPaymentMethod'])->name('reports.by-payment-method');
+    Route::get('/reports/by-branch', [ReportController::class, 'byBranch'])->name('reports.by-branch');
+    Route::get('/reports/receivables', [ReportController::class, 'receivables'])->name('reports.receivables');
+
     Route::get('/production', [ProductionController::class, 'index'])->name('production.index');
     Route::get('/production/orders/{order}', [ProductionController::class, 'show'])->name('production.show');
     Route::post('/production/orders/{order}/items/{item}/advance', [ProductionController::class, 'advance'])->name('production.advance');
@@ -59,4 +68,4 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
