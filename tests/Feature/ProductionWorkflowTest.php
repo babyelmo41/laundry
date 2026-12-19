@@ -140,6 +140,14 @@ class ProductionWorkflowTest extends TestCase
         $order->refresh();
         $this->assertSame(Order::STATUS_READY, $order->status);
 
+        // Gate pembayaran: lunasi dulu (Pertemuan 5)
+        $this->post('/cash-sessions', ['opening_balance' => 0]);
+        $this->post("/orders/{$order->id}/payments", [
+            'payment_method_id' => \App\Models\PaymentMethod::where('code', 'CASH')->first()->id,
+            'amount' => $order->total_amount,
+            'idempotency_key' => (string) \Illuminate\Support\Str::uuid(),
+        ]);
+
         $this->post("/production/orders/{$order->id}/handover")
             ->assertRedirect(route('orders.show', $order));
 
