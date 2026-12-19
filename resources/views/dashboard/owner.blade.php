@@ -4,21 +4,31 @@
 
 @section('content')
 <div class="max-w-7xl mx-auto space-y-6">
-    <div class="flex justify-between items-center">
+    <div class="flex flex-wrap justify-between items-end gap-3">
         <h1 class="text-2xl font-bold">Dashboard Owner</h1>
-        <form method="GET" class="flex gap-2 text-sm items-end">
-            <div>
-                <label class="block text-xs text-gray-500">Dari</label>
-                <input type="date" name="from" value="{{ $from->format('Y-m-d') }}"
-                    class="border-gray-300 rounded px-2 py-1">
+        <div class="flex flex-wrap items-end gap-3">
+            <form method="GET" class="flex gap-2 text-sm items-end">
+                <div>
+                    <label class="block text-xs text-gray-500">Dari</label>
+                    <input type="date" name="from" value="{{ $from->format('Y-m-d') }}"
+                        class="border-gray-300 rounded px-2 py-1">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-500">Sampai</label>
+                    <input type="date" name="to" value="{{ $to->format('Y-m-d') }}"
+                        class="border-gray-300 rounded px-2 py-1">
+                </div>
+                <button class="bg-slate-700 text-white px-3 py-1 rounded">Terapkan</button>
+            </form>
+            <div class="flex gap-2 text-xs items-end pb-1">
+                <a href="{{ route('dashboard', ['from' => now()->format('Y-m-d'), 'to' => now()->format('Y-m-d')]) }}"
+                   class="px-2 py-1 rounded border border-slate-300 hover:bg-slate-100">Hari ini</a>
+                <a href="{{ route('dashboard', ['from' => now()->subDays(6)->format('Y-m-d'), 'to' => now()->format('Y-m-d')]) }}"
+                   class="px-2 py-1 rounded border border-slate-300 hover:bg-slate-100">7 hari</a>
+                <a href="{{ route('dashboard', ['from' => now()->startOfMonth()->format('Y-m-d'), 'to' => now()->endOfMonth()->format('Y-m-d')]) }}"
+                   class="px-2 py-1 rounded border border-slate-300 hover:bg-slate-100">Bulan ini</a>
             </div>
-            <div>
-                <label class="block text-xs text-gray-500">Sampai</label>
-                <input type="date" name="to" value="{{ $to->format('Y-m-d') }}"
-                    class="border-gray-300 rounded px-2 py-1">
-            </div>
-            <button class="bg-slate-700 text-white px-3 py-1 rounded">Terapkan</button>
-        </form>
+        </div>
     </div>
 
     {{-- KPI Utama --}}

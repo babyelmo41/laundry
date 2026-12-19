@@ -41,6 +41,7 @@ Route::middleware(['auth', 'branch.active'])->group(function () {
     // Laporan
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
     Route::get('/reports/sales', [ReportController::class, 'sales'])->name('reports.sales');
+    Route::get('/reports/sales/export', [ReportController::class, 'exportSales'])->name('reports.sales.export');
     Route::get('/reports/by-service', [ReportController::class, 'byService'])->name('reports.by-service');
     Route::get('/reports/by-payment-method', [ReportController::class, 'byPaymentMethod'])->name('reports.by-payment-method');
     Route::get('/reports/by-branch', [ReportController::class, 'byBranch'])->name('reports.by-branch');

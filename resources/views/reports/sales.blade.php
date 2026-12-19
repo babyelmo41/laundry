@@ -4,7 +4,13 @@
 
 @section('content')
 <div class="max-w-5xl mx-auto">
-    <h1 class="text-xl font-bold mb-4">Penjualan per Periode</h1>
+    <div class="flex flex-wrap justify-between items-center mb-4 gap-3">
+        <h1 class="text-xl font-bold">Penjualan per Periode</h1>
+        <a href="{{ route('reports.sales.export', request()->query()) }}"
+           class="inline-block bg-green-600 text-white text-sm px-3 py-1 rounded hover:bg-green-700">
+            Ekspor CSV
+        </a>
+    </div>
     @include('reports._filters')
 
     <div class="grid grid-cols-3 gap-3 mb-4 text-sm">

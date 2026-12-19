@@ -37,6 +37,47 @@ class ReportController extends Controller
         ]);
     }
 
+    public function exportSales(Request $request)
+    {
+        [$from, $to] = $this->parseRange($request);
+        $branchId = $this->resolveBranchId($request);
+
+        $rows = $this->reportService->salesByPeriod($branchId, $from, $to);
+
+        $filename = 'penjualan-' . $from->format('Ymd') . '-' . $to->format('Ymd') . '.csv';
+
+        return response()->streamDownload(function () use ($rows) {
+            $out = fopen('php://output', 'w');
+
+            // BOM UTF-8 agar Excel membuka aksen/simbol dengan benar
+            fwrite($out, "\xEF\xBB\xBF");
+
+            fputcsv($out, ['Tanggal', 'Order', 'Omzet', 'Sudah Lunas', 'Belum Lunas']);
+
+            foreach ($rows as $r) {
+                fputcsv($out, [
+                    $r->date,
+                    (int) $r->order_count,
+                    (int) $r->revenue,
+                    (int) $r->paid_revenue,
+                    (int) $r->revenue - (int) $r->paid_revenue,
+                ]);
+            }
+
+            fputcsv($out, [
+                'Total',
+                (int) $rows->sum('order_count'),
+                (int) $rows->sum('revenue'),
+                (int) $rows->sum('paid_revenue'),
+                (int) $rows->sum('revenue') - (int) $rows->sum('paid_revenue'),
+            ]);
+
+            fclose($out);
+        }, $filename, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+        ]);
+    }
+
     public function byService(Request $request)
     {
         [$from, $to] = $this->parseRange($request);
